@@ -3,14 +3,40 @@ import MapKit
 import SwiftUI
 
 struct FamilyMember: Identifiable, Hashable {
-    let id = UUID()
+    let id: UUID
     let name: String
     let relation: String
     let subtitle: String
+    let birthdayLabel: String
+    let checkInCadence: String
     let portrait: String
     let tint: Color
     let isDigitalAvatar: Bool
     let messages: [ChatMessage]
+
+    init(
+        id: UUID = UUID(),
+        name: String,
+        relation: String,
+        subtitle: String,
+        birthdayLabel: String,
+        checkInCadence: String,
+        portrait: String,
+        tint: Color,
+        isDigitalAvatar: Bool,
+        messages: [ChatMessage]
+    ) {
+        self.id = id
+        self.name = name
+        self.relation = relation
+        self.subtitle = subtitle
+        self.birthdayLabel = birthdayLabel
+        self.checkInCadence = checkInCadence
+        self.portrait = portrait
+        self.tint = tint
+        self.isDigitalAvatar = isDigitalAvatar
+        self.messages = messages
+    }
 }
 
 struct ChatMessage: Identifiable, Hashable {
@@ -50,6 +76,8 @@ enum DemoData {
             name: "我的分身",
             relation: "数字分身",
             subtitle: "默认陪伴入口",
+            birthdayLabel: "持续陪伴",
+            checkInCadence: "随时",
             portrait: "person.crop.circle.fill.badge.checkmark",
             tint: Color(red: 0.12, green: 0.80, blue: 0.76),
             isDigitalAvatar: true,
@@ -63,6 +91,8 @@ enum DemoData {
             name: "妈妈",
             relation: "家人联系",
             subtitle: "周日固定通话",
+            birthdayLabel: "下周二",
+            checkInCadence: "每周日 20:00",
             portrait: "person.crop.circle.fill",
             tint: Color(red: 0.99, green: 0.56, blue: 0.38),
             isDigitalAvatar: false,
@@ -76,6 +106,8 @@ enum DemoData {
             name: "妹妹",
             relation: "家族成员",
             subtitle: "生日倒计时 3 天",
+            birthdayLabel: "3 天后",
+            checkInCadence: "每周三 21:00",
             portrait: "person.crop.circle.badge.heart.fill",
             tint: Color(red: 0.42, green: 0.55, blue: 0.98),
             isDigitalAvatar: false,
